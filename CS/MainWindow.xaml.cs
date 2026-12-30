@@ -24,7 +24,6 @@ namespace How_to_Drag_and_Drop_Between_GridControl_and_Other_Controls {
         void OnDragLeave(object sender, DragEventArgs e) {
             TextBlock textBlock = (TextBlock)sender;
             textBlock.Background = null;
-            textBlock.DataContext = null;
             e.Handled = true;
         }
 
@@ -34,6 +33,7 @@ namespace How_to_Drag_and_Drop_Between_GridControl_and_Other_Controls {
                 object data = e.Data.GetData(typeof(RecordDragDropData));
                 object[] employees = ((RecordDragDropData)data).Records;
                 textBlock.DataContext = (Employee)((IList)employees)[0];
+                textBlock.Background = null;
             }
         }
 
@@ -56,6 +56,7 @@ namespace How_to_Drag_and_Drop_Between_GridControl_and_Other_Controls {
                 object data = e.Data.GetData(typeof(Employee));
                 Employee employee = (Employee)data;
                 e.Data.SetData(new RecordDragDropData(new List<Employee>() { employee }.ToArray()));
+                textBlock.DataContext = null;
             }
         }
     }
