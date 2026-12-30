@@ -27,7 +27,6 @@ Namespace How_to_Drag_and_Drop_Between_GridControl_and_Other_Controls
         Private Overloads Sub OnDragLeave(ByVal sender As Object, ByVal e As DragEventArgs)
             Dim textBlock As TextBlock = CType(sender, TextBlock)
             textBlock.Background = Nothing
-            textBlock.DataContext = Nothing
             e.Handled = True
         End Sub
 
@@ -37,6 +36,7 @@ Namespace How_to_Drag_and_Drop_Between_GridControl_and_Other_Controls
                 Dim data As Object = e.Data.GetData(GetType(RecordDragDropData))
                 Dim employees As Object() = CType(data, RecordDragDropData).Records
                 textBlock.DataContext = CType(CType(employees, IList)(0), Employee)
+                textBlock.Background = Nothing
             End If
         End Sub
 
@@ -59,6 +59,7 @@ Namespace How_to_Drag_and_Drop_Between_GridControl_and_Other_Controls
                 Dim data As Object = e.Data.GetData(GetType(Employee))
                 Dim employee As Employee = CType(data, Employee)
                 e.Data.SetData(New RecordDragDropData(New List(Of Employee)() From {employee}.ToArray()))
+                Me.textBlock.DataContext = Nothing
             End If
         End Sub
     End Class
